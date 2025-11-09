@@ -9,10 +9,10 @@
   - [x] 루트 폴더에 `frontend` 디렉터리 생성
   - [x] 루트 폴더에 `backend` 디렉터리 생성
 
-- [ ] **백엔드 환경 설정**
-  - [ ] `backend` 디렉터리에서 `npm init -y` 실행
-  - [ ] `express`, `playwright`, `cors` 라이브러리 설치 (`npm install express playwright cors`)
-  - [ ] Playwright 브라우저 드라이버 설치 (`npx playwright install`)
+- [x] **백엔드 환경 설정**
+  - [x] `backend` 디렉터리에서 `npm init -y` 실행
+  - [x] `express`, `playwright`, `cors` 라이브러리 설치 (`npm install express playwright cors`)
+  - [x] Playwright 브라우저 드라이버 설치 (`npx playwright install`)
 
 - [ ] **프론트엔드 환경 설정**
   - [ ] `frontend` 디렉터리에서 Vite + Vue 프로젝트 생성 (`npm create vue@latest`)
