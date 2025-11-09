@@ -47,9 +47,9 @@
     - [x] Google, Naver 스크래핑 함수를 동시에 실행 (예: `Promise.all`)
     - [x] 스크래핑 중 발생할 수 있는 에러에 대한 처리 로직 추가
 
-- [ ] **API 응답 구성**
-  - [ ] 성공 시, `{ googleResults: [...], naverResults: [...] }` 형태의 JSON 데이터 응답
-  - [ ] 실패 시, 적절한 에러 메시지와 상태 코드 응답
+- [x] **API 응답 구성**
+  - [x] 성공 시, `{ googleResults: [...], naverResults: [...] }` 형태의 JSON 데이터 응답
+  - [x] 실패 시, 적절한 에러 메시지와 상태 코드 응답
 
 ---
 
