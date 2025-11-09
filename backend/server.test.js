@@ -1,8 +1,9 @@
 const request = require('supertest');
-const app = require('./server'); // Express 앱을 가져옵니다.
+const app = require('./server');
+const { scrapeGoogle } = require('./scrapers');
 
-// server.js에서 app을 export 해야 합니다.
-// 현재 server.js는 app.listen을 호출하므로, 테스트 환경에서는 서버가 중복 실행되지 않도록 수정이 필요합니다.
+// scrapers.js 모듈을 모의(mock) 처리합니다.
+jest.mock('./scrapers');
 
 describe('GET /', () => {
   it('should return "Hello, this is the backend server!"', async () => {
@@ -13,19 +14,27 @@ describe('GET /', () => {
 });
 
 describe('GET /api/search', () => {
-  it('should return a JSON message', async () => {
+  it('should return 400 if query parameter is missing', async () => {
     const response = await request(app).get('/api/search');
-    expect(response.statusCode).toBe(200);
-    expect(response.headers['content-type']).toMatch(/json/);
-    expect(response.body.message).toBe('Search API endpoint');
+    expect(response.statusCode).toBe(400);
+    expect(response.body.error).toBe('Query parameter is required');
   });
 
-  it('should return the query parameter if provided', async () => {
-    const testQuery = 'test search term';
+  it('should call scrapeGoogle with the query and return the results', async () => {
+    const testQuery = 'hello world';
+    const mockResults = [
+      { title: 'Hello World', link: 'http://example.com', summary: 'A test result.' }
+    ];
+    
+    // scrapeGoogle이 mockResults를 반환하도록 설정합니다.
+    scrapeGoogle.mockResolvedValue(mockResults);
+
     const response = await request(app).get(`/api/search?query=${testQuery}`);
+
     expect(response.statusCode).toBe(200);
-    expect(response.headers['content-type']).toMatch(/json/);
-    expect(response.body.message).toBe('Search API endpoint');
-    expect(response.body.query).toBe(testQuery);
+    // scrapeGoogle 함수가 올바른 쿼리로 호출되었는지 확인합니다.
+    expect(scrapeGoogle).toHaveBeenCalledWith(testQuery);
+    // 응답 본문이 모의 결과와 일치하는지 확인합니다.
+    expect(response.body.googleResults).toEqual(mockResults);
   });
 });

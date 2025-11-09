@@ -12,10 +12,21 @@ app.get('/', (req, res) => {
   res.send('Hello, this is the backend server!');
 });
 
+const { scrapeGoogle } = require('./scrapers');
+
 // API 라우트 예시 (추후 확장)
-app.get('/api/search', (req, res) => {
+app.get('/api/search', async (req, res) => {
   const { query } = req.query;
-  res.json({ message: 'Search API endpoint', query });
+  if (!query) {
+    return res.status(400).json({ error: 'Query parameter is required' });
+  }
+
+  try {
+    const googleResults = await scrapeGoogle(query);
+    res.json({ googleResults });
+  } catch (error) {
+    res.status(500).json({ error: 'Failed to scrape search results' });
+  }
 });
 
 // 파일이 직접 실행될 때만 서버를 시작합니다.
