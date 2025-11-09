@@ -12,7 +12,7 @@ app.get('/', (req, res) => {
   res.send('Hello, this is the backend server!');
 });
 
-const { scrapeGoogle } = require('./scrapers');
+const { scrapeGoogle, scrapeNaver } = require('./scrapers');
 
 // API 라우트 예시 (추후 확장)
 app.get('/api/search', async (req, res) => {
@@ -22,8 +22,11 @@ app.get('/api/search', async (req, res) => {
   }
 
   try {
-    const googleResults = await scrapeGoogle(query);
-    res.json({ googleResults });
+    const [googleResults, naverResults] = await Promise.all([
+      scrapeGoogle(query),
+      scrapeNaver(query),
+    ]);
+    res.json({ googleResults, naverResults });
   } catch (error) {
     res.status(500).json({ error: 'Failed to scrape search results' });
   }
