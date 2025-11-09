@@ -22,10 +22,15 @@
 ---
 
 ### 2. 백엔드 개발 (Phase 2: Backend Development)
-- [ ] **기본 서버 구축**
-  - [ ] `backend/server.js` 파일 생성 및 Express 기본 코드 작성
-  - [ ] 서버가 특정 포트(예: 3000)에서 실행되도록 설정
-  - [ ] 프론트엔드からの요청을 허용하기 위한 CORS 미들웨어 설정
+- [x] **기본 서버 구축**
+  - [x] `backend/server.js` 파일 생성 및 Express 기본 코드 작성
+  - [x] 서버가 특정 포트(예: 3000)에서 실행되도록 설정
+  - [x] 프론트엔드からの요청을 허용하기 위한 CORS 미들웨어 설정
+
+- [x] **테스트 환경 설정**
+  - [x] `jest`, `supertest` 라이브러리 설치
+  - [x] `backend/server.test.js` 파일 생성 및 기본 테스트 코드 작성
+  - [x] `backend/package.json`의 `test` 스크립트 업데이트
 
 - [ ] **API 엔드포인트 구현**
   - [ ] `GET /api/search` 라우트 생성
