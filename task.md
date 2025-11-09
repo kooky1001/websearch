@@ -15,8 +15,8 @@
   - [x] Playwright 브라우저 드라이버 설치 (`npx playwright install`)
 
 - [ ] **프론트엔드 환경 설정**
-  - [ ] `frontend` 디렉터리에서 Vite + Vue 프로젝트 생성 (`npm create vue@latest`)
-  - [ ] Vue 프로젝트 생성 시 **Tailwind CSS** 지원 추가
+  - [x] `frontend` 디렉터리에서 Vite + Vue 프로젝트 생성 (`npm create vue@latest`)
+  - [x] Vue 프로젝트 생성 시 **Tailwind CSS** 지원 추가
   - [ ] 프론트엔드 개발에 필요한 라이브러리(예: `axios` for API) 설치 (`npm install axios`)
 
 ---
