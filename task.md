@@ -32,9 +32,9 @@
   - [x] `backend/server.test.js` 파일 생성 및 기본 테스트 코드 작성
   - [x] `backend/package.json`의 `test` 스크립트 업데이트
 
-- [ ] **API 엔드포인트 구현**
-  - [ ] `GET /api/search` 라우트 생성
-  - [ ] 요청 쿼리에서 검색어(`query`)를 가져오는 로직 작성
+- [x] **API 엔드포인트 구현**
+  - [x] `GET /api/search` 라우트 생성
+  - [x] 요청 쿼리에서 검색어(`query`)를 가져오는 로직 작성
 
 - [ ] **웹 스크래핑 로직 개발**
   - [ ] **Google 스크래핑 모듈**

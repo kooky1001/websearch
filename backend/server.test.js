@@ -19,4 +19,13 @@ describe('GET /api/search', () => {
     expect(response.headers['content-type']).toMatch(/json/);
     expect(response.body.message).toBe('Search API endpoint');
   });
+
+  it('should return the query parameter if provided', async () => {
+    const testQuery = 'test search term';
+    const response = await request(app).get(`/api/search?query=${testQuery}`);
+    expect(response.statusCode).toBe(200);
+    expect(response.headers['content-type']).toMatch(/json/);
+    expect(response.body.message).toBe('Search API endpoint');
+    expect(response.body.query).toBe(testQuery);
+  });
 });

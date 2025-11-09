@@ -14,7 +14,8 @@ app.get('/', (req, res) => {
 
 // API 라우트 예시 (추후 확장)
 app.get('/api/search', (req, res) => {
-  res.json({ message: 'Search API endpoint' });
+  const { query } = req.query;
+  res.json({ message: 'Search API endpoint', query });
 });
 
 // 파일이 직접 실행될 때만 서버를 시작합니다.
